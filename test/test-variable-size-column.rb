@@ -154,6 +154,8 @@ class VariableSizeColumnTest < Test::Unit::TestCase
   end
 
   def test_reindex
+    check_mecab_availability
+
     Groonga::Schema.define do |schema|
       schema.create_table("Memos", :type => :array) do |table|
         table.short_text("title")
