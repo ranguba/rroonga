@@ -107,6 +107,11 @@ def cmake_command_line(source_dir, build_dir, install_dir)
     command_line << "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
   end
   command_line << "-DCMAKE_INSTALL_PREFIX=#{install_dir}"
+  command_line << "-DCMAKE_INSTALL_LIBDIR=lib"
+  # libgroonga.so depends on libgroonga-llama.so and so on. We need a
+  # run path in libgroonga.so itself to find them because RUNPATH in
+  # our extension library isn't used for indirect dependencies.
+  command_line << "-DCMAKE_INSTALL_RPATH=#{File.join(install_dir, "lib")}"
   custom_command_line_options = with_config("groonga-cmake-options")
   if custom_command_line_options.is_a?(String)
     command_line.concat(Shellwords.split(custom_command_line_options))
