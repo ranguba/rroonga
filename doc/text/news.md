@@ -1,5 +1,11 @@
 # NEWS
 
+## 16.1.8: 2026-12-13 {#version-16-1-8}
+
+### Improvements
+
+  * Don't require `LD_LIBRARY_PATH` with bundled Groonga.
+
 ## 15.0.4: 2025-03-29 {#version-15-0-4}
 
 ### Improvements
